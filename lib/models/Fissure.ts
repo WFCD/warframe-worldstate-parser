@@ -1,4 +1,4 @@
-import { IsBoolean, IsString } from 'class-validator';
+import { IsBoolean, IsNumber, IsOptional, IsString } from 'class-validator';
 import {
   type ContentTimestamp,
   fissureModifier,
@@ -16,6 +16,11 @@ import type { Dependency } from '@/supporting';
 
 import { type BaseContentObject, WorldStateObject } from './WorldStateObject';
 
+/**
+ * Star chart region id for the Tau (Omnia / Perita / Fornax) system.
+ */
+const TAU_REGION_ID = 27;
+
 export interface RawFissure extends BaseContentObject {
   Node: string;
   MissionType: string;
@@ -24,6 +29,7 @@ export interface RawFissure extends BaseContentObject {
   Activation: ContentTimestamp;
   Expiry: ContentTimestamp;
   Hard?: boolean;
+  Region?: number | string;
 }
 
 /**
@@ -91,6 +97,19 @@ export class Fissure extends WorldStateObject {
   isHard: boolean;
 
   /**
+   * The star chart region id where this fissure appeared, if provided
+   */
+  @IsOptional()
+  @IsNumber()
+  region?: number;
+
+  /**
+   * Whether this fissure is in the Tau system
+   */
+  @IsBoolean()
+  isTau: boolean;
+
+  /**
    * @param   {object}             data            The fissure data
    * @param   {Dependency}             deps            The dependencies object
    * @param   {string}             deps.locale     Locale to use for translations
@@ -131,6 +150,10 @@ export class Fissure extends WorldStateObject {
     this.isStorm = Boolean(data.ActiveMissionTier);
 
     this.isHard = Boolean(data.Hard);
+
+    this.region = data.Region === undefined ? undefined : Number(data.Region);
+
+    this.isTau = this.region === TAU_REGION_ID;
   }
 
   /**
