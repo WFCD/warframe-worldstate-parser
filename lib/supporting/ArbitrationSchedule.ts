@@ -1,7 +1,7 @@
 /**
  * Deterministic Arbitration (Elite Alert) schedule, reproduced from the client.
  *
- * Reverse-engineered by Tong317 (https://github.com/Tong317) from the
+ * Reverse-engineered by Tong317 (https://github.com/1499501762) from the
  * Warframe client Lua (Background.lua, the EliteAlert generator) and its C++
  * RNG bindings. Reproduces the 44056-hour community schedule (2024-10-02 to
  * 2029-10-12) and the 87649 hours generated from 2025-12-31 to 2035-12-31.

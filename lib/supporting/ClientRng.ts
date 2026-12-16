@@ -2,7 +2,7 @@
  * The client's 64-bit RNG, replicated from the C++ bindings (SetSeed /
  * randomInt / SeededShuffleTable).
  *
- * Reverse-engineered by Tong317 (https://github.com/Tong317).
+ * Reverse-engineered by Tong317 (https://github.com/1499501762).
  *
  *   seed: state = seed
  *   step: state = (state * 0x5851F42D4C957F2D + 0x14057B7EF767814F) mod 2^64

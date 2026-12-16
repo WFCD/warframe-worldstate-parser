@@ -1,7 +1,7 @@
 /**
  * Deterministic Steel Path incursion schedule, reproduced from the client.
  *
- * Reverse-engineered by Tong317 (https://github.com/Tong317) from the
+ * Reverse-engineered by Tong317 (https://github.com/1499501762) from the
  * Warframe client Lua (HardModeDaily.lua GenerateMissions) and its C++ RNG
  * bindings. Reproduces the bundled schedule for every one of the 3309 days
  * from 2026-12-10 to 2035-12-31 (6 Origin System nodes + the Tau daily node)
