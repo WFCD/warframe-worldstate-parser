@@ -141,7 +141,8 @@ export class SteelPathOfferings {
   incursions: Incursion;
 
   constructor({ locale }: { locale: Locale }) {
-    const sSinceStart = (Date.now() - start.getTime()) / 1000;
+    const now = new Date();
+    const sSinceStart = (now.getTime() - start.getTime()) / 1000;
     const eightWeeks = 4838400;
     const sevenDays = 604800;
 
@@ -153,7 +154,7 @@ export class SteelPathOfferings {
 
     this.expiry = getLastDayOfWeek();
 
-    this.remaining = timeDeltaToString(this.expiry.getTime() - Date.now());
+    this.remaining = timeDeltaToString(this.expiry.getTime() - now.getTime());
 
     this.rotation = steelPath(locale).rotation;
     this.evergreens = steelPath(locale).evergreen;
@@ -162,8 +163,8 @@ export class SteelPathOfferings {
       id: `spi:${getStartOfDay().getTime()}`,
       activation: getStartOfDay(),
       expiry: getEndOfDay(),
-      nodes: steelPathIncursionNodes(),
-      tauNode: tauDailyIncursionNode(),
+      nodes: steelPathIncursionNodes(now),
+      tauNode: tauDailyIncursionNode(now),
     };
   }
 }
