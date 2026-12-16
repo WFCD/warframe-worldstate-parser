@@ -9,7 +9,11 @@ import {
   ValidateNested,
 } from 'class-validator';
 import wsData from 'warframe-worldstate-data';
-import { parseDate } from 'warframe-worldstate-data/utilities';
+import {
+  node,
+  nodeMissionType,
+  parseDate,
+} from 'warframe-worldstate-data/utilities';
 
 import {
   Alert,
@@ -70,6 +74,7 @@ import {
   ZarimanCycle,
 } from '@/models';
 import {
+  arbitrationNodeForTime,
   type Dependency,
   DuviriChoice,
   ExternalMission,
@@ -89,6 +94,35 @@ const defaultDeps: Dependency = {
   sortieData: sortie,
   locale: 'en',
   logger: console,
+};
+
+/**
+ * Build the current Arbitration mission from the client's hourly schedule, used
+ * when no external Kuvalog data was provided.
+ */
+const generatedArbitration = (
+  locale: Dependency['locale']
+): ExternalMission => {
+  const now = new Date();
+  const hourMs = 3_600_000;
+  const hourStart = Math.floor(now.getTime() / hourMs) * hourMs;
+  const hourEnd = hourStart + hourMs;
+  const nodeKey = arbitrationNodeForTime(now);
+
+  return {
+    id: createHash('sha256')
+      .update(`${nodeKey}:${hourStart}`, 'utf8')
+      .digest('hex'),
+    activation: new Date(hourStart),
+    expiry: new Date(hourEnd),
+    node: node(nodeKey, locale),
+    nodeKey,
+    type: nodeMissionType(nodeKey, locale),
+    typeKey: nodeMissionType(nodeKey, 'en'),
+    archwing: false,
+    sharkwing: false,
+    expired: false,
+  };
 };
 
 /**
@@ -624,19 +658,7 @@ export class WorldState {
     ({ kuva: this.kuva, arbitration: this.arbitration } = externalMissions);
 
     if (!this.arbitration || !Object.keys(this.arbitration).length) {
-      this.arbitration = {
-        id: createHash('sha256').update('SolNode000', 'utf8').digest('hex'),
-        node: 'SolNode000',
-        nodeKey: 'SolNode000',
-        activation: new Date(0),
-        expiry: new Date(8.64e15),
-        enemy: 'Tenno',
-        type: 'Unknown',
-        typeKey: 'Unknown',
-        archwing: false,
-        sharkwing: false,
-        expired: true,
-      };
+      this.arbitration = generatedArbitration(deps.locale);
     }
 
     this.steelPath = new SteelPathOfferings(deps);

@@ -7,6 +7,8 @@ import {
   timeDeltaToString,
 } from 'warframe-worldstate-data/utilities';
 
+import { steelPathIncursionNodes, tauDailyIncursionNode } from '@/supporting';
+
 const monday = 1;
 
 /**
@@ -78,6 +80,14 @@ export interface Incursion {
    * when the current incursions become inactive
    */
   expiry: Date;
+  /**
+   * The six Origin System incursion node keys for the current UTC day.
+   */
+  nodes: string[];
+  /**
+   * The Tau system daily incursion node key for the current UTC day.
+   */
+  tauNode: string;
 }
 
 /**
@@ -152,6 +162,8 @@ export class SteelPathOfferings {
       id: `spi:${getStartOfDay().getTime()}`,
       activation: getStartOfDay(),
       expiry: getEndOfDay(),
+      nodes: steelPathIncursionNodes(),
+      tauNode: tauDailyIncursionNode(),
     };
   }
 }
